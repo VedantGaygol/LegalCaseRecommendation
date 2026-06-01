@@ -1,0 +1,20 @@
+# Exclude heavy model weight packages
+Model/*.zip
+Model/*.safetensors
+Model/1_Pooling/
+Model/query_embeddings.npy
+
+# Exclude large raw CSV
+Model/candidates.csv
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local log and debug files
+*.log
+flask_output.log
+server.log
+server_error.log
+app_error.log
+test.py

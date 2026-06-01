@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Legal Case Similarity & Precedent Recommendation System powered by fine-tuned LegalBERT Transformer.">
+    <title>LegalCaseAI — Semantic Case Similarity Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header" id="header">
+            <div class="header__badge-container">
+                <!-- SVG Scales Icon -->
+                <svg class="header__icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2a1 1 0 0 1 .993 .883l.007 .117v2.09c3.963 .424 7 3.766 7 7.828v1.077c0 .178 -.01 .35 -.029 .52l.029 .024a1 1 0 0 1 .094 .082l.078 .089c1.072 1.34 1.748 3.033 1.823 4.88l.006 .281a1 1 0 0 1 -.883 .993l-.117 .007h-16a1 1 0 0 1 -.993 -.883l-.007 -.117c.068 -1.71 .64 -3.284 1.57 -4.561a1 1 0 0 1 .425 -.301v-1.921c0 -4.062 3.037 -7.404 7 -7.828v-2.09a1 1 0 0 1 1 -1zm0 4.108c-2.9 0 -5.25 2.35 -5.25 5.25v2.846l-.006 .134c.006 .252 -.045 .5 -.15 .728l-.053 .104c-.38 .7 -.655 1.488 -.8 2.327l-.022 .163a8.96 8.96 0 0 0 -.114 .94h12.79a9.098 9.098 0 0 0 -.136 -1.103l-.027 -.16a6.208 6.208 0 0 0 -.772 -2.167l-.053 -.104a1.734 1.734 0 0 1 -.203 -.862v-2.846c0 -2.9 -2.35 -5.25 -5.25 -5.25zm0 3.892a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0 -2.7z"/>
+                </svg>
+                Legal Decision Support
+            </div>
+            <h1 class="header__title">LegalCase<span class="header__title--accent">AI</span></h1>
+            <p class="header__subtitle">
+                Search similar cases &amp; precedent recommendations across Indian judicial records using a semantic
+                <strong>Fine-Tuned LegalBERT</strong> representation.
+            </p>
+            <div class="header__stats" id="header-stats">
+                <div class="stat-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 2H6c-1.206 0-3 .799-3 3v14c0 2.201 1.794 3 3 3h13c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zm-1 2v10H6c-.596 0-1.609.164-2 .354V5.263C4.303 4.542 5.138 4 6 4h12z"/></svg>
+                    <span class="stat-badge__value" id="stat-cases">—</span>
+                    <span class="stat-badge__label">Indexed Cases</span>
+                </div>
+                <div class="stat-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM9 17H7v-2h2zm0-4H7v-2h2zm0-4H7V7h2zm4 8h-2v-2h2zm0-4h-2v-2h2zm0-4h-2V7h2zm4 8h-2v-2h2zm0-4h-2v-2h2zm0-4h-2V7h2z"/></svg>
+                    <span class="stat-badge__value" id="stat-dims">—</span>
+                    <span class="stat-badge__label">Dimensions</span>
+                </div>
+                <div class="stat-badge">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M22.037 10.638l-2.023-.338a8.214 8.214 0 0 0-.918-2.217l1.242-1.637a.998.998 0 0 0-.083-1.328l-1.414-1.414a.998.998 0 0 0-1.328-.083l-1.637 1.242a8.214 8.214 0 0 0-2.217-.918l-.338-2.023A.998.998 0 0 0 11.362 1h-2.72a.998.998 0 0 0-.982.836l-.338 2.023a8.214 8.214 0 0 0-2.217.918L3.468 3.535a.998.998 0 0 0-1.328.083L.726 5.032a.998.998 0 0 0-.083 1.328l1.242 1.637a8.214 8.214 0 0 0-.918 2.217l-2.023.338A.998.998 0 0 0 0 11.62v2.72c0 .504.377.923.878.982l2.023.338c.24.8.552 1.55.918 2.217l-1.242 1.637a.998.998 0 0 0 .083 1.328l1.414 1.414a.998.998 0 0 0 1.328.083l1.637-1.242c.667.366 1.417.678 2.217.918l.338 2.023c.059.501.478.878.982.878h2.72a.998.998 0 0 0 .982-.878l.338-2.023c.8-.24 1.55-.552 2.217-.918l1.637 1.242a.998.998 0 0 0 1.328-.083l1.414-1.414a.998.998 0 0 0 .083-1.328l-1.242-1.637c.366-.667.678-1.417.918-2.217l2.023-.338a.998.998 0 0 0 .878-.982v-2.72a.998.998 0 0 0-.878-.982zM12 18c-3.309 0-6-2.691-6-6s2.691-6 6-6 6 2.691 6 6-2.691 6-6 6z"/></svg>
+                    <span class="stat-badge__value" id="stat-cases">—</span>
+                    <span class="stat-badge__label">Indexed Cases</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== SEARCH CARD ===== -->
+        <section class="search-card" id="search-card">
+            <label class="search-card__label" for="query-input">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.15rem;"><path d="M19.903 8.586a.997.997 0 0 0-.196-.293l-6-6a.997.997 0 0 0-.293-.196c-.03-.014-.062-.022-.093-.033a.987.987 0 0 0-.251-.063c-.045-.006-.09-.01-.136-.01H6c-1.103 0-2 .897-2 2v16c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2V9c0-.046-.004-.091-.01-.136a.987.987 0 0 0-.063-.251c-.011-.031-.019-.063-.033-.093zM13 4.414L17.586 9H13V4.414zM6 20V4h5v6h6v10H6z"/></svg>
+                Input Case Brief or Legal Text
+            </label>
+
+            <div class="search-card__textarea-wrapper">
+                <textarea
+                    id="query-input"
+                    class="search-card__textarea"
+                    placeholder="Type or paste case excerpts (e.g., facts, charges, property descriptions, or trial court details)…&#10;&#10;Example: The appellant was convicted under Section 302 of the IPC for murder. The prosecution based its case on circumstantial evidence including recovery of the weapon and testimony of eyewitnesses..."
+                    spellcheck="false"
+                ></textarea>
+                <button id="clear-btn" class="search-card__clear-btn" title="Clear text" type="button">✕</button>
+            </div>
+
+            <div class="search-card__controls">
+                <div class="search-card__slider-group">
+                    <label class="slider-label" for="top-k-slider">
+                        Precedents to find:
+                        <span class="slider-value" id="top-k-value">10</span>
+                    </label>
+                    <input
+                        type="range"
+                        id="top-k-slider"
+                        class="search-card__slider"
+                        min="5"
+                        max="30"
+                        step="5"
+                        value="10"
+                    >
+                </div>
+                <button id="search-btn" class="search-card__btn" type="button">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.15rem;"><path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"/></svg>
+                    <span id="search-btn-text">Find Similar Cases</span>
+                </button>
+            </div>
+
+            <div class="search-card__samples">
+                <span class="samples-label">Try sample text:</span>
+                <button class="sample-btn" data-sample="0">Criminal — Murder</button>
+                <button class="sample-btn" data-sample="1">Constitutional — Tax Act</button>
+                <button class="sample-btn" data-sample="2">Civil — Specific Performance</button>
+            </div>
+        </section>
+
+        <!-- ===== RESULTS ===== -->
+        <section class="results-section" id="results-section">
+            <div class="results__header" id="results-header" style="display:none;">
+                <h2 class="results__title">Semantic Matches</h2>
+                <div class="results__meta">
+                    <span class="results__count" id="results-count">0 results</span>
+                    <span class="results__time" id="results-time"></span>
+                </div>
+            </div>
+
+            <!-- Loading indicator -->
+            <div class="loading-indicator" id="loading-indicator" style="display:none;">
+                <div class="loading-bars">
+                    <div class="loading-bar"></div>
+                    <div class="loading-bar"></div>
+                    <div class="loading-bar"></div>
+                    <div class="loading-bar"></div>
+                    <div class="loading-bar"></div>
+                </div>
+                <p class="loading-text">Analyzing database embeddings…</p>
+            </div>
+
+            <!-- Empty state -->
+            <div class="empty-state" id="empty-state">
+                <svg class="empty-state__icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a1 1 0 0 1 .993 .883L13 3v2.049A7.004 7.004 0 0 1 19 12h2a1 1 0 0 1 .117 1.993L21 14h-2a7.004 7.004 0 0 1-6 6.951V21h3a1 1 0 0 1 .117 1.993L16 23H8a1 1 0 0 1 -.117-1.993L8 21h3v-2.049A7.004 7.004 0 0 1 5 12H3a1 1 0 0 1 -.117-1.993L3 10h2a7.004 7.004 0 0 1 6-6.951V3a1 1 0 0 1 .993-.883zM12 7a5 5 0 0 0-5 5h10a5 5 0 0 0-5-5z"/></svg>
+                <h3 class="empty-state__title">Ready for Legal Query</h3>
+                <p class="empty-state__text">
+                    Enter details of a legal case brief or select a sample case above. 
+                    The transformer model will retrieve the most semantically relevant judgments.
+                </p>
+            </div>
+
+            <!-- Results list -->
+            <div class="results__list" id="results-list"></div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <p>Powered by <strong>LegalBERT</strong> • Sentence Transformers • Cosine Similarity Index</p>
+        </footer>
+    </div>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
